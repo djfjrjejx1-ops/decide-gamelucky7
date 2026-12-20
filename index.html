@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>1초 결정 (1초컷) | GAMELUCKY7</title>
+
+  <!-- SEO & Canonical -->
+  <meta name="description" content="접속하자마자 1초 만에 결정해 드립니다. 오늘 뭐 먹지, 할지 말지, 살지 말지 고민을 0.1초 만에 끝내는 초고속 결정 도구." />
+  <meta name="keywords" content="1초 결정, 1초컷, 오늘 뭐 먹지, 점심 메뉴 추천, 할지 말지, 살지 말지, 결정장애, GAMELUCKY7" />
+  <link rel="canonical" href="https://decide.gamelucky7.com/" />
+
+  <!-- Open Graph (KakaoTalk, Facebook, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="1초 결정 - GAMELUCKY7" />
+  <meta property="og:title" content="1초 결정 — 접속하자마자 1초 만에 결정" />
+  <meta property="og:description" content="인터넷이 나한테 오늘의 결정을 내려줬다. 로그인 없이 0.1초 만에 끝내는 메뉴·행동·소비 결정!" />
+  <meta property="og:url" content="https://decide.gamelucky7.com/" />
+  <meta property="og:image" content="https://decide.gamelucky7.com/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="1초 결정 — 접속하자마자 1초 만에 결정" />
+  <meta name="twitter:description" content="인터넷이 나한테 오늘의 결정을 내려줬다. 0.1초 만에 끝내는 초고속 결정 도구." />
+  <meta name="twitter:image" content="https://decide.gamelucky7.com/og-image.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <!-- Google Analytics 4 (GA4): G-XXXXXXXXXX를 실제 측정 ID로 교체하세요 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F4F6;
+      --text-primary: #191F28;
+      --text-secondary: #4E5968;
+      --text-muted: #8B95A1;
+      --accent: #3182F6;
+      --accent-hover: #1B64DA;
+      --accent-soft: rgba(49, 130, 246, 0.1);
+      --danger: #F04452;
+      --danger-soft: rgba(240, 68, 82, 0.1);
+      --success: #00B074;
+      --success-soft: rgba(0, 176, 116, 0.12);
+      --warning-bg: #FFF8E6;
+      --warning-text: #8A5A00;
+      --border: rgba(0, 0, 0, 0.06);
+      --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --shadow-bar: 0 -4px 20px rgba(15, 23, 42, 0.05);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #12151C;
+      --surface: #1B202B;
+      --surface-subtle: #252B38;
+      --text-primary: #F2F4F6;
+      --text-secondary: #B0B8C1;
+      --text-muted: #6B7684;
+      --accent: #4593FC;
+      --accent-hover: #3182F6;
+      --accent-soft: rgba(69, 147, 252, 0.16);
+      --danger: #FF5A67;
+      --danger-soft: rgba(255, 90, 103, 0.16);
+      --success: #1ED495;
+      --success-soft: rgba(30, 212, 149, 0.16);
+      --warning-bg: rgba(255, 193, 7, 0.14);
+      --warning-text: #FFD166;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 10px 32px rgba(0, 0, 0, 0.35);
+      --shadow-bar: 0 -4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 168px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      transition: background-color 180ms var(--ease);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 150ms;
+    }
+
+    .brand-sub:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 17px;
+      transition: transform 140ms var(--ease), background-color 150ms;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-count.hidden {
+      display: none;
+    }
+
+    /* Main Content */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 20px 20px;
+      gap: 14px;
+    }
+
+    /* Feedback / Mismatch Banners */
+    .status-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-height: 28px;
+    }
+
+    .pill-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      animation: popIn 180ms var(--ease);
+    }
+
+    .mismatch-banner {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+      animation: popIn 180ms var(--ease);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Central Focal Card */
+    .focal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px 24px 28px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      position: relative;
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .focal-card.pop {
+      animation: cardPop 190ms var(--ease);
+    }
+
+    .mode-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .result-emoji {
+      font-size: 56px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      display: block;
+      user-select: none;
+    }
+
+    .result-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .result-title.verdict-yes {
+      color: var(--accent);
+    }
+
+    .result-title.verdict-no {
+      color: var(--danger);
+    }
+
+    .result-title.verdict-hold {
+      color: var(--success);
+    }
+
+    .result-reason {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      word-break: keep-all;
+      max-width: 320px;
+      margin: 0 auto 18px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tag-chip {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Quick Prompt Chips (Yes/No Mode) */
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms var(--ease);
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    /* Buy or Not Input Area */
+    .price-box {
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .price-input-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-subtle);
+      border: 2px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      transition: border-color 150ms;
+    }
+
+    .price-input-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .price-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 24px;
+      font-weight: 800;
+      text-align: right;
+      font-family: inherit;
+    }
+
+    .price-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .price-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .quick-money-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .equiv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .equiv-item {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+    }
+
+    .equiv-icon {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .equiv-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .equiv-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Confirmed Action Sheet (Inline) */
+    .confirmed-actions {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      animation: popIn 180ms var(--ease);
+    }
+
+    .sub-action-btn {
+      flex: 1 1 auto;
+      min-width: 96px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: transform 130ms var(--ease), background-color 150ms;
+    }
+
+    .sub-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* GAMELUCKY7 Funnel Bridge CTA */
+    .funnel-bridge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 150ms var(--ease), border-color 150ms;
+    }
+
+    .funnel-bridge:hover {
+      border-color: var(--accent);
+    }
+
+    .funnel-bridge:active {
+      transform: scale(0.98);
+    }
+
+    .funnel-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .funnel-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .funnel-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .funnel-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .funnel-arrow {
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Thumb Zone */
+    .thumb-zone {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-bar);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      z-index: 30;
+      transition: background-color 180ms var(--ease);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-secondary {
+      flex: 4;
+      height: 56px;
+      border-radius: 16px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--text-primary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 120ms var(--ease), opacity 150ms;
+    }
+
+    .btn-primary {
+      flex: 6;
+      height: 56px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 120ms var(--ease), background-color 150ms;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary:active, .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .tab-btn {
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 160ms var(--ease);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* History Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(340px, 86vw);
+      background: var(--surface);
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 200ms var(--ease);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .history-main {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .history-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .history-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 48px;
+    }
+
+    .drawer-clear {
+      margin-top: 14px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: all 180ms var(--ease);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.97); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand-title">⚡ 1초 결정</div>
+        <a
+          class="brand-sub"
+          href="https://gamelucky7.com/?ref=decide_header"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="trackEvent('outbound_gamelucky7_click', { location: 'header' })"
+        >by GAMELUCKY7</a>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="historyBtn" aria-label="오늘의 결정 기록">
+          🕒
+          <span class="badge-count hidden" id="historyBadge">0</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" aria-label="다크모드 전환">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Focal Area -->
+    <main class="main-stage">
+      <div class="status-stack">
+        <div id="feedbackPill" class="pill-feedback hidden"></div>
+        <div id="mismatchBanner" class="mismatch-banner hidden">
+          솔직히 아까 나온 게 싫으셨죠? 이미 마음속에 답이 정해져 있네요 👀
+        </div>
+      </div>
+
+      <!-- Central Focal Card -->
+      <section class="focal-card" id="focalCard">
+        <div class="mode-meta" id="modeMeta">☀️ 점심 시간 자동 추천</div>
+        <span class="result-emoji" id="resultEmoji">🍜</span>
+        <h1 class="result-title" id="resultTitle">돈코츠 라멘</h1>
+        <p class="result-reason" id="resultReason">진한 국물 한 입이면 오후 피로가 바로 풀립니다.</p>
+        <div class="tag-row" id="tagRow"></div>
+
+        <!-- Yes/No Prompt Chips -->
+        <div class="prompt-chips hidden" id="yesNoPrompts">
+          <button class="chip-btn" data-prompt="오늘 밖에 나갈까?">오늘 밖에 나갈까?</button>
+          <button class="chip-btn" data-prompt="지금 공부 시작할까?">지금 공부 시작할까?</button>
+          <button class="chip-btn" data-prompt="야식 시킬까?">야식 시킬까?</button>
+          <button class="chip-btn" data-prompt="오늘은 일찍 잘까?">오늘은 일찍 잘까?</button>
+        </div>
+
+        <!-- Buy or Not Real-time Input -->
+        <div class="price-box hidden" id="buyBox">
+          <div class="price-input-wrap">
+            <input
+              type="text"
+              inputmode="numeric"
+              id="priceInput"
+              class="price-input"
+              placeholder="가격 입력"
+              autocomplete="off"
+            />
+            <span class="price-unit">원</span>
+          </div>
+          <div class="quick-money-row">
+            <button class="chip-btn" data-add="10000">+1만</button>
+            <button class="chip-btn" data-add="50000">+5만</button>
+            <button class="chip-btn" data-add="100000">+10만</button>
+            <button class="chip-btn" data-reset="1">초기화</button>
+          </div>
+          <div class="equiv-grid" id="equivGrid">
+            <div class="equiv-item">
+              <span class="equiv-icon">🍗</span>
+              <div class="equiv-val" id="eqChicken">0마리</div>
+              <div class="equiv-label">치킨</div>
+            </div>
+            <div class="equiv-item">
+              <span class="equiv-icon">🍲</span>
+              <div class="equiv-val" id="eqGukbap">0그릇</div>
+              <div class="equiv-label">국밥</div>
+            </div>
+            <div class="equiv-item">
+              <span class="equiv-icon">☕</span>
+              <div class="equiv-val" id="eqCoffee">0잔</div>
+              <div class="equiv-label">아메리카노</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmed Action Sheet -->
+        <div class="confirmed-actions hidden" id="confirmedActions">
+          <a
+            id="naverMapBtn"
+            class="sub-action-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >📍 주변 맛집</a>
+          <button class="sub-action-btn" id="copyShareBtn">📋 텍스트 복사</button>
+          <button class="sub-action-btn" id="savePngBtn">🖼️ 카드 저장</button>
+        </div>
+      </section>
+
+      <!-- Natural Funnel CTA to GAMELUCKY7 -->
+      <a
+        id="funnelBridge"
+        class="funnel-bridge"
+        href="https://gamelucky7.com/?ref=decide"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="trackEvent('outbound_gamelucky7_click', { location: 'funnel_card', state: state.funnelState })"
+      >
+        <div class="funnel-left">
+          <div class="funnel-badge">🎮</div>
+          <div>
+            <div class="funnel-text" id="funnelText">잠깐 기다리는 중이라면? 10초 컷 미니게임 하러 가기</div>
+            <div class="funnel-sub">GAMELUCKY7 · 설치 없이 바로 플레이</div>
+          </div>
+        </div>
+        <span class="funnel-arrow">→</span>
+      </a>
+    </main>
+
+    <!-- Bottom Thumb Zone (Fitts's Law 4:6 + 3-Tab Switcher) -->
+    <nav class="thumb-zone" aria-label="결정 조작부">
+      <div class="action-row">
+        <button class="btn-secondary" id="secondaryBtn">별로예요</button>
+        <button class="btn-primary" id="primaryBtn">이걸로 확정!</button>
+      </div>
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-mode="food" role="tab" aria-selected="true">오늘 뭐 먹지</button>
+        <button class="tab-btn" data-mode="yesno" role="tab" aria-selected="false">할지 말지</button>
+        <button class="tab-btn" data-mode="buy" role="tab" aria-selected="false">살지 말지</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- History Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="historyDrawer" aria-label="오늘의 결정 기록">
+    <div class="drawer-header">
+      <div class="drawer-title">오늘의 결정 기록</div>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="drawer-list" id="historyList"></div>
+    <button class="drawer-clear" id="clearHistoryBtn">기록 전체 삭제</button>
+  </aside>
+
+  <!-- Hidden Canvas for PNG Card Generation -->
+  <canvas id="shareCanvas" width="1080" height="1080" class="hidden"></canvas>
+
+  <script>
+    // ===== GA4 Safe Event Helper =====
+    function trackEvent(eventName, params = {}) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, params);
+        }
+      } catch (e) {}
+    }
+
+    // ===== Datasets =====
+    const FOOD_MENUS = [
+      // 아침
+      { name: '토스트 & 커피', emoji: '🥪', reason: '가볍고 빠르게 하루 시동을 거는 가장 실패 없는 조합입니다.', tags: ['가벼움', '빵', '간편'], times: ['morning'] },
+      { name: '따뜻한 죽', emoji: '🥣', reason: '속이 편해야 오전 컨디션이 끝까지 유지됩니다.', tags: ['국물', '가벼움', '든든'], times: ['morning'] },
+      { name: '김밥 & 컵라면', emoji: '🍙', reason: '바쁜 아침엔 고민할 시간조차 아깝습니다. 5분 컷!', tags: ['간편', '면', '든든'], times: ['morning', 'lunch'] },
+      { name: '그릭요거트 볼', emoji: '🍓', reason: '상큼하게 당 보충하고 가볍게 시작해 보세요.', tags: ['가벼움', '상큼'], times: ['morning'] },
+      // 점심
+      { name: '제육볶음', emoji: '🥘', reason: '한국인 점심 실패 확률 0%. 밥 두 공기 각입니다.', tags: ['매콤', '밥', '든든'], times: ['lunch', 'dinner'] },
+      { name: '돈까스', emoji: '🍛', reason: '바삭한 튀김 소리가 오전 스트레스를 날려줍니다.', tags: ['튀김', '든든', '바삭'], times: ['lunch', 'dinner'] },
+      { name: '김치찌개', emoji: '🍲', reason: '얼큰한 국물에 밥 말아 먹으면 오후까지 끄떡없습니다.', tags: ['국물', '매콤', '밥'], times: ['lunch', 'dinner'] },
+      { name: '돈코츠 라멘', emoji: '🍜', reason: '진한 국물 한 입이면 오후 피로가 바로 풀립니다.', tags: ['국물', '면', '든든'], times: ['lunch', 'dinner'] },
+      { name: '쌀국수', emoji: '🥢', reason: '부담 없이 깔끔하고 속 편하게 즐기기 딱 좋습니다.', tags: ['국물', '면', '가벼움'], times: ['lunch', 'dinner'] },
+      { name: '순대국밥', emoji: '🥣', reason: '고민될 땐 결국 든든한 국밥 한 그릇이 정답입니다.', tags: ['국물', '든든', '밥'], times: ['lunch', 'dinner', 'night'] },
+      { name: '수제버거', emoji: '🍔', reason: '오늘은 밥 대신 육즙 가득한 한 끼로 기분 전환하세요.', tags: ['빵', '든든', '간편'], times: ['lunch', 'dinner'] },
+      { name: '비빔밥', emoji: '🥗', reason: '건강과 맛 둘 다 챙기고 싶을 때 가장 안전한 선택입니다.', tags: ['밥', '가벼움', '든든'], times: ['lunch'] },
+      { name: '파스타', emoji: '🍝', reason: '평범한 하루에 작은 기분 전환이 필요할 때 딱입니다.', tags: ['면', '깔끔'], times: ['lunch', 'dinner'] },
+      { name: '초밥', emoji: '🍣', reason: '입안에서 사르르 녹는 깔끔한 한 끼로 대접받으세요.', tags: ['밥', '가벼움', '깔끔'], times: ['lunch', 'dinner'] },
+      // 저녁
+      { name: '삼겹살', emoji: '🥩', reason: '오늘 하루 고생한 나에게 주는 가장 확실한 보상입니다.', tags: ['고기', '든든'], times: ['dinner'] },
+      { name: '마라탕', emoji: '🌶️', reason: '알싸하고 중독적인 국물로 하루 피로를 싹 날려버리세요.', tags: ['국물', '매콤', '배달'], times: ['lunch', 'dinner', 'night'] },
+      { name: '치킨', emoji: '🍗', reason: '설명 필요 없음. 지금 시키면 딱 기분 좋아집니다.', tags: ['튀김', '배달', '바삭'], times: ['dinner', 'night'] },
+      { name: '피자', emoji: '🍕', reason: '치즈 쭉 늘어나는 한 조각이면 고민이 사라집니다.', tags: ['빵', '배달', '든든'], times: ['dinner', 'night'] },
+      // 야식
+      { name: '매콤 떡볶이', emoji: '🍢', reason: '밤에 생각나는 매콤달콤함은 참으면 꿈에 나옵니다.', tags: ['매콤', '배달', '간편'], times: ['lunch', 'dinner', 'night'] },
+      { name: '족발 & 보쌈', emoji: '🍖', reason: '야식의 끝판왕. 오늘 밤은 제대로 먹어봅시다.', tags: ['고기', '배달', '든든'], times: ['dinner', 'night'] },
+      { name: '야식 라면', emoji: '🍜', reason: '배달 기다릴 시간도 아깝다면 물부터 올리세요.', tags: ['국물', '면', '간편'], times: ['night'] },
+      { name: '타코야끼 & 간식', emoji: '🐙', reason: '헤비한 건 부담스럽고 입이 심심할 때 최고의 타협점.', tags: ['가벼움', '간편', '배달'], times: ['night'] }
+    ];
+
+    const YESNO_POOL = [
+      { verdict: 'YES', label: '무조건 하세요!', emoji: '✅', reason: '안 하고 후회하는 것보다 하고 후회하는 게 100배 낫습니다.' },
+      { verdict: 'YES', label: '지금 바로 고!', emoji: '🚀', reason: '이미 마음속 70%는 하고 싶어서 여기까지 누른 겁니다.' },
+      { verdict: 'YES', label: '해보세요!', emoji: '🔥', reason: '고민하는 5분이 아깝습니다. 일단 저지르면 길이 보입니다.' },
+      { verdict: 'YES', label: 'OK! 추진하세요', emoji: '⚡', reason: '완벽한 타이밍은 안 옵니다. 지금이 제일 빠른 때입니다.' },
+      { verdict: 'YES', label: '오늘은 해라!', emoji: '🎯', reason: '작은 행동 하나가 오늘 하루의 분위기를 바꿉니다.' },
+      { verdict: 'NO', label: '하지 마세요.', emoji: '🛑', reason: '지금 고민한다는 건 이미 귀찮거나 찜찜하다는 뜻입니다.' },
+      { verdict: 'NO', label: '오늘은 패스!', emoji: '🙅', reason: '억지로 해봤자 효율 안 나옵니다. 깔끔하게 넘기세요.' },
+      { verdict: 'NO', label: '멈추세요.', emoji: '✋', reason: '내일의 나에게 맡겨도 세상은 무너지지 않습니다.' },
+      { verdict: 'NO', label: '안 하는 게 이득', emoji: '🧊', reason: '시간과 에너지를 더 중요한 곳에 아껴두세요.' },
+      { verdict: 'NO', label: '쿨하게 포기!', emoji: '😌', reason: '안 하기로 결정하는 순간 마음이 제일 편해집니다.' }
+    ];
+
+    // ===== App State =====
+    const state = {
+      mode: 'food', // 'food' | 'yesno' | 'buy'
+      currentFood: null,
+      currentYesNo: null,
+      currentPrompt: '',
+      price: 0,
+      rejectStreak: 0,
+      confirmed: false,
+      funnelState: 'normal',
+      history: []
+    };
+
+    // ===== DOM Refs =====
+    const $ = (id) => document.getElementById(id);
+    const focalCard = $('focalCard');
+    const modeMeta = $('modeMeta');
+    const resultEmoji = $('resultEmoji');
+    const resultTitle = $('resultTitle');
+    const resultReason = $('resultReason');
+    const tagRow = $('tagRow');
+    const feedbackPill = $('feedbackPill');
+    const mismatchBanner = $('mismatchBanner');
+    const yesNoPrompts = $('yesNoPrompts');
+    const buyBox = $('buyBox');
+    const priceInput = $('priceInput');
+    const eqChicken = $('eqChicken');
+    const eqGukbap = $('eqGukbap');
+    const eqCoffee = $('eqCoffee');
+    const confirmedActions = $('confirmedActions');
+    const naverMapBtn = $('naverMapBtn');
+    const secondaryBtn = $('secondaryBtn');
+    const primaryBtn = $('primaryBtn');
+    const funnelText = $('funnelText');
+    const themeBtn = $('themeBtn');
+    const historyBtn = $('historyBtn');
+    const historyBadge = $('historyBadge');
+    const historyDrawer = $('historyDrawer');
+    const drawerBackdrop = $('drawerBackdrop');
+    const historyList = $('historyList');
+    const toastEl = $('toast');
+
+    // ===== Time Slot Helper =====
+    function getTimeSlot() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 11) return { key: 'morning', label: '🌅 아침 시간 자동 추천' };
+      if (h >= 11 && h < 16) return { key: 'lunch', label: '☀️ 점심 시간 자동 추천' };
+      if (h >= 16 && h < 21) return { key: 'dinner', label: '🌆 저녁 시간 자동 추천' };
+      return { key: 'night', label: '🌙 야식 시간 자동 추천' };
+    }
+
+    // ===== Animations & Toast =====
+    function triggerCardPop() {
+      focalCard.classList.remove('pop');
+      void focalCard.offsetWidth;
+      focalCard.classList.add('pop');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+    }
+
+    function updateFunnelCopy() {
+      if (state.confirmed) {
+        state.funnelState = 'confirmed';
+        funnelText.textContent = '결정 끝! 기다리는 1분 동안 GAMELUCKY7 미니게임 한 판';
+      } else if (state.rejectStreak >= 2) {
+        state.funnelState = 'rejected';
+        funnelText.textContent = '이 결정이 마음에 안 들면? 10초 게임 이기고 바꾸기';
+      } else {
+        state.funnelState = 'normal';
+        funnelText.textContent = '잠깐 기다리는 중이라면? 10초 컷 미니게임 하러 가기';
+      }
+    }
+
+    function updateMismatchBanner() {
+      if (state.rejectStreak >= 2) {
+        mismatchBanner.classList.remove('hidden');
+      } else {
+        mismatchBanner.classList.add('hidden');
+      }
+      updateFunnelCopy();
+    }
+
+    // ===== Mode 1: Food =====
+    function pickFood(avoidMenu = null) {
+      const slot = getTimeSlot();
+      let pool = FOOD_MENUS.filter((m) => m.times.includes(slot.key));
+      if (pool.length < 4) pool = [...FOOD_MENUS];
+
+      let feedbackMsg = '';
+      if (avoidMenu) {
+        const avoidTag = avoidMenu.tags[0];
+        const filtered = pool.filter((m) => m.name !== avoidMenu.name && !m.tags.includes(avoidTag));
+        if (filtered.length > 0) {
+          pool = filtered;
+          feedbackMsg = `'${avoidTag}' 말고 다른 스타일로 바꿨어요`;
+        } else {
+          pool = pool.filter((m) => m.name !== avoidMenu.name);
+        }
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.currentFood = chosen;
+      state.confirmed = false;
+
+      if (feedbackMsg) {
+        feedbackPill.textContent = `🔄 ${feedbackMsg}`;
+        feedbackPill.classList.remove('hidden');
+      } else {
+        feedbackPill.classList.add('hidden');
+      }
+
+      renderFood();
+    }
+
+    function renderFood() {
+      const slot = getTimeSlot();
+      const item = state.currentFood;
+      modeMeta.textContent = slot.label;
+      resultEmoji.textContent = item.emoji;
+      resultTitle.className = 'result-title';
+      resultTitle.textContent = item.name;
+      resultReason.textContent = item.reason;
+
+      tagRow.innerHTML = item.tags.map((t) => `<span class="tag-chip">#${t}</span>`).join('');
+      tagRow.classList.remove('hidden');
+      yesNoPrompts.classList.add('hidden');
+      buyBox.classList.add('hidden');
+      confirmedActions.classList.toggle('hidden', !state.confirmed);
+      naverMapBtn.classList.remove('hidden');
+      naverMapBtn.href = `https://map.naver.com/p/search/${encodeURIComponent(item.name + ' 맛집')}`;
+
+      secondaryBtn.textContent = '별로예요';
+      primaryBtn.textContent = state.confirmed ? '확정 완료 ✓' : '이걸로 확정!';
+      updateMismatchBanner();
+      triggerCardPop();
+    }
+
+    // ===== Mode 2: Yes / No =====
+    function pickYesNo(promptText = state.currentPrompt) {
+      let pool = YESNO_POOL;
+      if (state.currentYesNo) {
+        pool = YESNO_POOL.filter((item) => item.reason !== state.currentYesNo.reason);
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      state.currentYesNo = chosen;
+      state.currentPrompt = promptText;
+      state.confirmed = false;
+      feedbackPill.classList.add('hidden');
+      renderYesNo();
+    }
+
+    function renderYesNo() {
+      const item = state.currentYesNo;
+      modeMeta.textContent = state.currentPrompt ? `💭 "${state.currentPrompt}"` : '⚡ 0.1초 단호박 판정';
+      resultEmoji.textContent = item.emoji;
+      resultTitle.className = `result-title ${item.verdict === 'YES' ? 'verdict-yes' : 'verdict-no'}`;
+      resultTitle.textContent = item.label;
+      resultReason.textContent = item.reason;
+
+      tagRow.classList.add('hidden');
+      yesNoPrompts.classList.remove('hidden');
+      buyBox.classList.add('hidden');
+      confirmedActions.classList.toggle('hidden', !state.confirmed);
+      naverMapBtn.classList.add('hidden');
+
+      document.querySelectorAll('#yesNoPrompts .chip-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.prompt === state.currentPrompt);
+      });
+
+      secondaryBtn.textContent = '다시 뽑기';
+      primaryBtn.textContent = state.confirmed ? '결정 완료 ✓' : '이대로 결정!';
+      updateMismatchBanner();
+      triggerCardPop();
+    }
+
+    // ===== Mode 3: Buy or Not (Real-time Doherty Threshold) =====
+    function evaluateBuy(price) {
+      state.price = price;
+      state.confirmed = false;
+      feedbackPill.classList.add('hidden');
+
+      const chicken = (price / 22000).toFixed(1).replace(/\.0$/, '');
+      const gukbap = (price / 10000).toFixed(1).replace(/\.0$/, '');
+      const coffee = Math.floor(price / 4500);
+
+      eqChicken.textContent = `${chicken}마리`;
+      eqGukbap.textContent = `${gukbap}그릇`;
+      eqCoffee.textContent = `${coffee}잔`;
+
+      modeMeta.textContent = '💳 실시간 충동구매 판독기';
+      tagRow.classList.add('hidden');
+      yesNoPrompts.classList.add('hidden');
+      buyBox.classList.remove('hidden');
+      confirmedActions.classList.add('hidden');
+      naverMapBtn.classList.add('hidden');
+
+      if (!price || price <= 0) {
+        resultEmoji.textContent = '💸';
+        resultTitle.className = 'result-title';
+        resultTitle.textContent = '얼마짜리인가요?';
+        resultReason.textContent = '가격을 입력하는 순간 바로 판정해 드립니다.';
+      } else if (price < 15000) {
+        resultEmoji.textContent = '🛍️';
+        resultTitle.className = 'result-title verdict-yes';
+        resultTitle.textContent = '그냥 사세요!';
+        resultReason.textContent = `국밥 ${gukbap}그릇 값으로 기분이 좋아진다면 가성비 최고입니다.`;
+      } else if (price < 50000) {
+        resultEmoji.textContent = '🤔';
+        resultTitle.className = 'result-title verdict-hold';
+        resultTitle.textContent = '딱 10분만 고민!';
+        resultReason.textContent = `치킨 ${chicken}마리 값입니다. 일주일 뒤에도 쓸 물건이면 사세요.`;
+      } else if (price < 200000) {
+        resultEmoji.textContent = '🚨';
+        resultTitle.className = 'result-title verdict-no';
+        resultTitle.textContent = '잠깐 멈추세요!';
+        resultReason.textContent = `국밥 ${gukbap}그릇, 아메리카노 ${coffee}잔을 포기할 만큼 필요한가요?`;
+      } else {
+        resultEmoji.textContent = '🧊';
+        resultTitle.className = 'result-title verdict-no';
+        resultTitle.textContent = '참으세요! (강력 권고)';
+        resultReason.textContent = `치킨 ${chicken}마리 값입니다. 장바구니에 넣고 내일 다시 보세요.`;
+      }
+
+      secondaryBtn.textContent = '금액 지우기';
+      primaryBtn.textContent = '이 판정 기록하기';
+      updateMismatchBanner();
+    }
+
+    // ===== Mode Switching =====
+    function switchMode(newMode) {
+      state.mode = newMode;
+      state.rejectStreak = 0;
+      state.confirmed = false;
+      feedbackPill.classList.add('hidden');
+      mismatchBanner.classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.mode === newMode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active);
+      });
+
+      if (newMode === 'food') {
+        if (!state.currentFood) pickFood();
+        else renderFood();
+      } else if (newMode === 'yesno') {
+        if (!state.currentYesNo) pickYesNo();
+        else renderYesNo();
+      } else {
+        evaluateBuy(state.price);
+        triggerCardPop();
+      }
+    }
+
+    // ===== History Persistence =====
+    function loadHistory() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('decide_history_v2') || '[]');
+        const today = new Date().toDateString();
+        state.history = saved.filter((item) => item.date === today);
+      } catch (e) {
+        state.history = [];
+      }
+      renderHistory();
+    }
+
+    function addHistory(modeLabel, title) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+      state.history.unshift({
+        mode: modeLabel,
+        title,
+        time: timeStr,
+        date: now.toDateString()
+      });
+      if (state.history.length > 30) state.history.pop();
+      localStorage.setItem('decide_history_v2', JSON.stringify(state.history));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const count = state.history.length;
+      historyBadge.textContent = count;
+      historyBadge.classList.toggle('hidden', count === 0);
+
+      if (count === 0) {
+        historyList.innerHTML = '<div class="history-empty">아직 오늘 확정된 결정이 없어요.</div>';
+        return;
+      }
+
+      historyList.innerHTML = state.history
+        .map(
+          (item) => `
+          <div class="history-item">
+            <div>
+              <div class="history-main">${item.title}</div>
+              <div class="history-meta">${item.mode} · ${item.time}</div>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    // ===== Share Text & PNG Card =====
+    function getShareSummary() {
+      if (state.mode === 'food' && state.currentFood) {
+        return {
+          title: `${state.currentFood.emoji} ${state.currentFood.name}`,
+          reason: state.currentFood.reason,
+          badge: getTimeSlot().label
+        };
+      }
+      if (state.mode === 'yesno' && state.currentYesNo) {
+        return {
+          title: `${state.currentYesNo.emoji} ${state.currentYesNo.label}`,
+          reason: state.currentYesNo.reason,
+          badge: state.currentPrompt || '⚡ 0.1초 단호박 판정'
+        };
+      }
+      return {
+        title: `${resultEmoji.textContent} ${resultTitle.textContent}`,
+        reason: resultReason.textContent,
+        badge: state.price > 0 ? `💳 ${state.price.toLocaleString()}원 판독 결과` : '💳 충동구매 판독기'
+      };
+    }
+
+    function copyShareText() {
+      const info = getShareSummary();
+      const text = `인터넷이 나한테 오늘의 결정을 내려줬다.\n👉 ${info.title}\nhttps://decide.gamelucky7.com`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('공유 문구가 복사되었습니다!');
+        trackEvent('share_clicked', { method: 'clipboard', mode: state.mode });
+      }).catch(() => {
+        showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+      });
+    }
+
+    function downloadPngCard() {
+      const canvas = $('shareCanvas');
+      const ctx = canvas.getContext('2d');
+      const info = getShareSummary();
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+      // Background
+      ctx.fillStyle = isDark ? '#12151C' : '#F7F8FA';
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      // Card container
+      ctx.fillStyle = isDark ? '#1B202B' : '#FFFFFF';
+      roundRect(ctx, 100, 140, 880, 740, 48);
+      ctx.fill();
+
+      // Badge
+      ctx.fillStyle = isDark ? '#252B38' : '#F2F4F6';
+      roundRect(ctx, 310, 220, 460, 64, 32);
+      ctx.fill();
+      ctx.fillStyle = isDark ? '#B0B8C1' : '#4E5968';
+      ctx.font = '700 28px Pretendard, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(info.badge, 540, 262);
+
+      // Main Title
+      ctx.fillStyle = isDark ? '#F2F4F6' : '#191F28';
+      ctx.font = '800 76px Pretendard, sans-serif';
+      ctx.fillText(info.title, 540, 470);
+
+      // Reason (wrapped)
+      ctx.fillStyle = isDark ? '#B0B8C1' : '#4E5968';
+      ctx.font = '500 34px Pretendard, sans-serif';
+      wrapText(ctx, info.reason, 540, 575, 720, 52);
+
+      // Bottom Watermark
+      ctx.fillStyle = isDark ? '#6B7684' : '#8B95A1';
+      ctx.font = '700 28px Pretendard, sans-serif';
+      ctx.fillText('decide.gamelucky7.com · GAMELUCKY7', 540, 975);
+
+      const link = document.createElement('a');
+      link.download = `1sec-decision-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+
+      showToast('결과 이미지 카드가 저장되었습니다!');
+      trackEvent('share_clicked', { method: 'png_card', mode: state.mode });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, y);
+    }
+
+    // ===== Lightweight Confetti =====
+    function launchConfetti() {
+      const canvas = $('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#3182F6', '#00B074', '#FFB800', '#F04452', '#8B5CF6'];
+      const particles = Array.from({ length: 42 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -12 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.45;
+          p.life -= 0.022;
+          if (p.life > 0) {
+            alive = true;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+          }
+        });
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // ===== Event Listeners =====
+    secondaryBtn.addEventListener('click', () => {
+      if (state.mode === 'food') {
+        state.rejectStreak++;
+        trackEvent('decision_rejected', { mode: 'food', rejected_item: state.currentFood?.name, streak: state.rejectStreak });
+        pickFood(state.currentFood);
+      } else if (state.mode === 'yesno') {
+        state.rejectStreak++;
+        trackEvent('decision_rejected', { mode: 'yesno', streak: state.rejectStreak });
+        pickYesNo();
+      } else {
+        priceInput.value = '';
+        evaluateBuy(0);
+      }
+    });
+
+    primaryBtn.addEventListener('click', () => {
+      if (state.mode === 'food' && state.currentFood) {
+        state.confirmed = true;
+        state.rejectStreak = 0;
+        addHistory('오늘 뭐 먹지', `${state.currentFood.emoji} ${state.currentFood.name}`);
+        trackEvent('decision_made', { mode: 'food', result: state.currentFood.name });
+        renderFood();
+        launchConfetti();
+        showToast(`${state.currentFood.name} 확정! 맛있게 드세요 😋`);
+      } else if (state.mode === 'yesno' && state.currentYesNo) {
+        state.confirmed = true;
+        state.rejectStreak = 0;
+        addHistory('할지 말지', `${state.currentYesNo.emoji} ${state.currentYesNo.label}`);
+        trackEvent('decision_made', { mode: 'yesno', result: state.currentYesNo.verdict });
+        renderYesNo();
+        launchConfetti();
+        showToast('결정 완료! 이제 실행만 남았습니다 ⚡');
+      } else if (state.mode === 'buy') {
+        if (!state.price || state.price <= 0) {
+          showToast('먼저 가격을 입력해 주세요!');
+          priceInput.focus();
+          return;
+        }
+        state.confirmed = true;
+        addHistory('살지 말지', `${state.price.toLocaleString()}원 → ${resultTitle.textContent}`);
+        trackEvent('decision_made', { mode: 'buy', price: state.price, result: resultTitle.textContent });
+        confirmedActions.classList.remove('hidden');
+        updateFunnelCopy();
+        launchConfetti();
+        showToast('판정이 기록되었습니다!');
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+
+    document.querySelectorAll('#yesNoPrompts .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.rejectStreak = 0;
+        pickYesNo(btn.dataset.prompt);
+      });
+    });
+
+    priceInput.addEventListener('input', (e) => {
+      const raw = e.target.value.replace(/[^0-9]/g, '');
+      const num = parseInt(raw, 10) || 0;
+      e.target.value = num > 0 ? num.toLocaleString('ko-KR') : '';
+      evaluateBuy(num);
+    });
+
+    document.querySelectorAll('.quick-money-row .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.reset) {
+          priceInput.value = '';
+          evaluateBuy(0);
+          return;
+        }
+        const next = state.price + parseInt(btn.dataset.add, 10);
+        priceInput.value = next.toLocaleString('ko-KR');
+        evaluateBuy(next);
+      });
+    });
+
+    $('copyShareBtn').addEventListener('click', copyShareText);
+    $('savePngBtn').addEventListener('click', downloadPngCard);
+
+    // Theme Toggle
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('decide_theme', theme);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // History Drawer
+    function toggleDrawer(open) {
+      historyDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+    }
+
+    historyBtn.addEventListener('click', () => toggleDrawer(true));
+    $('closeDrawerBtn').addEventListener('click', () => toggleDrawer(false));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+    $('clearHistoryBtn').addEventListener('click', () => {
+      state.history = [];
+      localStorage.removeItem('decide_history_v2');
+      renderHistory();
+      showToast('기록을 모두 삭제했습니다.');
+    });
+
+    // ===== Init (Zero-Wait Immediate Display) =====
+    (function init() {
+      const savedTheme = localStorage.getItem('decide_theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      applyTheme(savedTheme);
+      loadHistory();
+      pickFood();
+    })();
+  </script>
+</body>
+</html>
